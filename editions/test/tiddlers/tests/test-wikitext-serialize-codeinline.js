@@ -40,10 +40,11 @@ describe("WikiText serialize inline code delimiters", function() {
 	//	check("before\n```\nafter") -> "<code>before&#10;&#96;&#96;&#96;&#10;after</code>\n\n"
 	//	check("`js\nbody") -> "<code>&#96;js&#10;body</code>\n\n"
 	//	check("before``after\tend") -> "<code>before&#96;&#96;after&#09;end</code>\n\n"
+	//	check("before``after __x__") -> "<code>before&#96;&#96;after &#95;&#95;x&#95;&#95;</code>\n\n"
 	//	check("``<&amp;> ''bold'' <<now>> {{X}} 中文 📝") -> "<code>&#96;&#96;&#60;&#38;amp&#59;&#62; &#39;&#39;bold&#39;&#39; &#60;&#60;now&#62;&#62; &#123;&#123;X&#125;&#125; &#20013;&#25991; &#128221;</code>\n\n"
 	//
 	// Without the fix only "a`b" returns ok: true; the others lose or reinterpret backticks.
-	["a`b", "before``after", "value`", "`value`", "before\n```\nafter", "`js\nbody", "before``after\tend", "``<&amp;> ''bold'' <<now>> {{X}} 中文 📝"].forEach(function(code) {
+	["a`b", "before``after", "value`", "`value`", "before\n```\nafter", "`js\nbody", "before``after\tend", "before``after __x__", "``<&amp;> ''bold'' <<now>> {{X}} 中文 📝"].forEach(function(code) {
 		it("retains literal inline code: " + JSON.stringify(code), function() {
 			var output = $tw.utils.serializeWikitextParseTree([{
 				type: "element",
